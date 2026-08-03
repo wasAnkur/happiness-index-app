@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happiness Index Camera</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Happiness Index Camera</h1>
+    <p>Use your webcam to capture a face photo and get a simple happiness estimate.</p>
+
+    <div class="video-wrapper">
+      <video id="video" autoplay playsinline></video>
+      <canvas id="canvas" hidden></canvas>
+    </div>
+
+    <div class="controls">
+      <button id="startButton">Start Camera</button>
+      <button id="captureButton" disabled>Capture Photo</button>
+      <button id="downloadButton" disabled>Download Photo</button>
+    </div>
+
+    <div class="result" id="result"></div>
+
+    <div class="note">
+      <p>This is a simple browser prototype. The happiness score is estimated from the captured image colors.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyc
+
+# Editor artifacts
+.vscode/
+*.swp
+*.swo
+
+# Webcam capture output
+photos/*.jpg
+
+# System files
+.DS_Store
+Thumbs.db
