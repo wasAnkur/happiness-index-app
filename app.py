@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import os
 import smtplib
 import time
@@ -169,3 +170,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+>>>>>>> 82d088c86f2432d26de00799bec3477c9e9bfceb

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Happiness Index Face Capture App
 
 This project captures a photo from your webcam and saves it locally. It can also email the image to a recipient if you provide sender credentials.
