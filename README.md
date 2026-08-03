@@ -42,16 +42,23 @@ This site uses EmailJS to send the captured photo directly from the browser. To 
 
 1. Create an EmailJS account at https://www.emailjs.com/
 2. Add an email service (for example Gmail or SMTP).
-3. Create a template that accepts these variables:
+3. Create an email template with these variables:
    - `to_email`
    - `message`
-   - `image_base64`
-4. Update `script.js` with your EmailJS IDs:
+   - `image_data_url`
+4. In the template body, use the image variable as HTML:
+
+```html
+<p>{{message}}</p>
+<img src="{{image_data_url}}" alt="Captured photo" style="max-width: 100%; height: auto;" />
+```
+
+5. Update `script.js` with your EmailJS IDs:
    - `EMAILJS_SERVICE_ID`
    - `EMAILJS_TEMPLATE_ID`
    - `EMAILJS_PUBLIC_KEY`
 
-Your template should attach the base64 image or include it in the email body, depending on EmailJS settings.
+6. Optionally, set the template to send to the recipient address from `to_email`.
 
 ### Notes
 

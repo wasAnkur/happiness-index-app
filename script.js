@@ -12,6 +12,8 @@ const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID';
 const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
 const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY';
 
+emailjs.init(EMAILJS_PUBLIC_KEY);
+
 startButton.addEventListener('click', async () => {
   try {
     stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
@@ -84,30 +86,14 @@ sendButton.addEventListener('click', async () => {
 
 async function sendCapturedPhoto(email) {
   const dataUrl = canvas.toDataURL('image/jpeg');
-  const base64Image = dataUrl.split(',')[1];
 
-  const payload = {
-    service_id: EMAILJS_SERVICE_ID,
-    template_id: EMAILJS_TEMPLATE_ID,
-    user_id: EMAILJS_PUBLIC_KEY,
-    template_params: {
-      to_email: email,
-      message: 'Captured happiness index photo',
-      image_base64: base64Image,
-    },
+  const templateParams = {
+    to_email: email,
+    message: 'Captured happiness index photo',
+    image_data_url: dataUrl,
   };
 
-  const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(payload),
-  });
-
-  if (!response.ok) {
-    throw new Error('Email service responded with an error');
-  }
+  return emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
 }
 
 function estimateHappinessIndex(pixelData) {
