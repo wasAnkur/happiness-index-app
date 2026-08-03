@@ -8,25 +8,42 @@
 </head>
 <body>
   <div class="container">
-    <h1>Happiness Index Camera</h1>
-    <p>Use your webcam to capture a face photo and get a simple happiness estimate.</p>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Happiness Index</p>
+        <h1>Capture a face, view the score, and send the photo.</h1>
+      </div>
+    </header>
 
-    <div class="video-wrapper">
-      <video id="video" autoplay playsinline></video>
-      <canvas id="canvas" hidden></canvas>
+    <div class="video-card">
+      <div class="preview">
+        <video id="video" autoplay playsinline></video>
+        <canvas id="canvas" hidden></canvas>
+      </div>
+
+      <div class="info-panel">
+        <p>Use your webcam to capture a photo and estimate a simple happiness index from the image.</p>
+        <div class="controls">
+          <button id="startButton">Start Camera</button>
+          <button id="captureButton" disabled>Capture</button>
+          <button id="downloadButton" disabled>Download</button>
+        </div>
+      </div>
     </div>
 
-    <div class="controls">
-      <button id="startButton">Start Camera</button>
-      <button id="captureButton" disabled>Capture Photo</button>
-      <button id="downloadButton" disabled>Download Photo</button>
+    <div class="form-panel">
+      <label for="recipientEmail">Send photo to</label>
+      <input id="recipientEmail" type="email" placeholder="your.email@example.com" />
+      <button id="sendButton" disabled>Send Photo</button>
+      <p class="hint">This uses EmailJS. Configure your service IDs in <code>script.js</code>.</p>
     </div>
 
-    <div class="result" id="result"></div>
+    <div class="status" id="status">Camera is offline. Start the camera to begin.</div>
 
-    <div class="note">
-      <p>This is a simple browser prototype. The happiness score is estimated from the captured image colors.</p>
-    </div>
+    <section class="note">
+      <h2>How it works</h2>
+      <p>The page captures a live webcam frame, calculates a score from the image colors, and lets you send the captured photo via email.</p>
+    </section>
   </div>
 
   <script src="script.js"></script>

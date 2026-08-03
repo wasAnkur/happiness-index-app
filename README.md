@@ -32,8 +32,29 @@ $env:SENDER_PASSWORD="your-app-password"
 python app.py
 ```
 
-## Notes
+## Website version
 
-- This is a simple prototype, not a full happiness-index AI model yet.
-- The app currently captures and sends a photo for manual review.
-- A future version could analyze the face and estimate mood from image features.
+The browser page captures a live webcam photo, calculates a happiness score, and lets you send the photo via email.
+
+### EmailJS setup
+
+This site uses EmailJS to send the captured photo directly from the browser. To enable it:
+
+1. Create an EmailJS account at https://www.emailjs.com/
+2. Add an email service (for example Gmail or SMTP).
+3. Create a template that accepts these variables:
+   - `to_email`
+   - `message`
+   - `image_base64`
+4. Update `script.js` with your EmailJS IDs:
+   - `EMAILJS_SERVICE_ID`
+   - `EMAILJS_TEMPLATE_ID`
+   - `EMAILJS_PUBLIC_KEY`
+
+Your template should attach the base64 image or include it in the email body, depending on EmailJS settings.
+
+### Notes
+
+- The happiness index is an estimate based on image brightness and color warmth.
+- This is a static browser app, so email sending depends on the EmailJS configuration.
+- GitHub Pages can host this website directly from the repo root.
